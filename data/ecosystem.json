@@ -1,0 +1,233 @@
+[
+  {
+    "name": "wavedrom",
+    "url": "https://github.com/wavedrom/wavedrom",
+    "category": "Core & Official",
+    "official": true,
+    "featured": true,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2026",
+    "notes": "Core JavaScript WaveJSON rendering engine for timing diagrams, register maps, and schematics."
+  },
+  {
+    "name": "wavedrom-cli",
+    "url": "https://github.com/wavedrom/cli",
+    "category": "CLI & Renderers",
+    "official": true,
+    "featured": true,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "Command-line tool to render WaveJSON files to SVG or PNG in CI and doc pipelines."
+  },
+  {
+    "name": "logidrom",
+    "url": "https://github.com/wavedrom/logidrom",
+    "category": "Core & Official",
+    "official": true,
+    "featured": true,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "Combinational logic schematic renderer for WaveDrom assign expressions."
+  },
+  {
+    "name": "bit-field",
+    "url": "https://github.com/wavedrom/bitfield",
+    "category": "Core & Official",
+    "official": true,
+    "featured": true,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "Standalone bitfield and register map diagram generator (reg mode)."
+  },
+  {
+    "name": "wavedrom-schema",
+    "url": "https://github.com/wavedrom/schema",
+    "category": "Core & Official",
+    "official": true,
+    "featured": false,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "JSON Schema definition and specification for the WaveJSON format."
+  },
+  {
+    "name": "wavedrom.live (VCDrom)",
+    "url": "https://wavedrom.live",
+    "category": "Live Design Views",
+    "official": true,
+    "featured": true,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2026",
+    "notes": "Browser-based VCD / VCD.br / LST simulation waveform viewer and WaveQL editor."
+  },
+  {
+    "name": "VCDrom (VSCode)",
+    "url": "https://marketplace.visualstudio.com/items?itemName=drom.vcdrom",
+    "category": "Live Design Views",
+    "official": true,
+    "featured": true,
+    "maintainer": "drom",
+    "license": "MIT",
+    "lastActivity": "2026",
+    "notes": "VSCode extension for VCD / VCD.br / LST waveform viewing and WaveQL editing (MS Marketplace & Open VSX: drom/vcdrom)."
+  },
+  {
+    "name": "rtlviz (VSCode)",
+    "url": "https://marketplace.visualstudio.com/items?itemName=drom.rtlviz",
+    "category": "Live Design Views",
+    "official": true,
+    "featured": true,
+    "maintainer": "drom",
+    "license": "MIT",
+    "lastActivity": "2026",
+    "notes": "VSCode extension for live Verilog/SystemVerilog RTL schematic visualization via WebAssembly Verilator (MS Marketplace & Open VSX: drom/rtlviz)."
+  },
+  {
+    "name": "wavedrom-py",
+    "url": "https://github.com/wallento/wavedrompy",
+    "category": "Libraries & Bindings",
+    "official": false,
+    "featured": true,
+    "maintainer": "wallento",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "Pure Python WaveDrom renderer and CLI, available on PyPI as wavedrom."
+  },
+  {
+    "name": "sphinxcontrib-wavedrom",
+    "url": "https://github.com/bavovanachte/sphinx-wavedrom",
+    "category": "Documentation",
+    "official": false,
+    "featured": true,
+    "maintainer": "bavovanachte",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "Sphinx extension to embed WaveJSON timing diagrams in reStructuredText and MyST docs."
+  },
+  {
+    "name": "asciidoctor-diagram",
+    "url": "https://github.com/asciidoctor/asciidoctor-diagram",
+    "category": "Documentation",
+    "official": false,
+    "featured": true,
+    "maintainer": "Asciidoctor",
+    "license": "MIT",
+    "lastActivity": "2026",
+    "notes": "Asciidoctor extension supporting WaveDrom blocks in AsciiDoc technical specifications."
+  },
+  {
+    "name": "vscode-waveform-render",
+    "url": "https://marketplace.visualstudio.com/items?itemName=bmpenuelas.waveform-render",
+    "category": "Editors & IDEs",
+    "official": false,
+    "featured": true,
+    "maintainer": "bmpenuelas",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "VSCode extension for live WaveJSON preview and SVG export."
+  },
+  {
+    "name": "markdown-it-wavedrom",
+    "url": "https://www.npmjs.com/package/markdown-it-wavedrom",
+    "category": "Documentation",
+    "official": false,
+    "featured": false,
+    "maintainer": "Community",
+    "license": "MIT",
+    "lastActivity": "2024",
+    "notes": "markdown-it plugin for rendering fenced wavedrom code blocks."
+  },
+  {
+    "name": "mkdocs-wavedrom-plugin",
+    "url": "https://github.com/tomek-l/mkdocs-wavedrom-plugin",
+    "category": "Documentation",
+    "official": false,
+    "featured": false,
+    "maintainer": "tomek-l",
+    "license": "MIT",
+    "lastActivity": "2024",
+    "notes": "MkDocs plugin to render inline WaveJSON diagrams in Markdown documentation."
+  },
+  {
+    "name": "kroki",
+    "url": "https://kroki.io",
+    "category": "CLI & Renderers",
+    "official": false,
+    "featured": true,
+    "maintainer": "Mogztter",
+    "license": "MIT",
+    "lastActivity": "2026",
+    "notes": "Unified diagram rendering HTTP API supporting WaveDrom alongside Graphviz, PlantUML, and more."
+  },
+  {
+    "name": "obsidian-wavedrom",
+    "url": "https://github.com/drom/wavedrom",
+    "category": "Editors & IDEs",
+    "official": false,
+    "featured": false,
+    "maintainer": "Community",
+    "license": "MIT",
+    "lastActivity": "2024",
+    "notes": "Render WaveJSON code blocks inside Obsidian notes via community plugins."
+  },
+  {
+    "name": "wavedrom-rs",
+    "url": "https://github.com/coastalwhite/wavedrom-rs",
+    "category": "Libraries & Bindings",
+    "official": false,
+    "featured": true,
+    "maintainer": "coastalwhite",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "Rust implementation of the WaveDrom WaveJSON renderer and CLI."
+  },
+  {
+    "name": "typst / wavedrom (via Kroki or WASM)",
+    "url": "https://typst.app/universe",
+    "category": "Documentation",
+    "official": false,
+    "featured": false,
+    "maintainer": "Community",
+    "license": "MIT",
+    "lastActivity": "2025",
+    "notes": "WaveJSON diagram packages on Typst Universe for typeset hardware datasheets."
+  },
+  {
+    "name": "WaveDrom Chrome Extension",
+    "url": "https://chrome.google.com/webstore/detail/wavedrom/ckplfgniaofnlpelgjkmbeeilfbbnboi",
+    "category": "Editors & IDEs",
+    "official": true,
+    "featured": false,
+    "maintainer": "WaveDrom",
+    "license": "MIT",
+    "lastActivity": "2024",
+    "notes": "Browser extension that renders WaveJSON blocks on GitHub and web pages."
+  },
+  {
+    "name": "vcd2wavedrom",
+    "url": "https://github.com/Toroid-io/vcd2wavedrom",
+    "category": "CLI & Renderers",
+    "official": false,
+    "featured": false,
+    "maintainer": "Toroid-io",
+    "license": "MIT",
+    "lastActivity": "2024",
+    "notes": "Converts VCD simulation dumps into WaveJSON snippets for documentation."
+  },
+  {
+    "name": "OpenTitan Documentation",
+    "url": "https://opentitan.org",
+    "category": "Hardware Projects",
+    "official": false,
+    "featured": true,
+    "maintainer": "lowRISC",
+    "license": "Apache-2.0",
+    "lastActivity": "2026",
+    "notes": "Open-source silicon root of trust project using WaveDrom timing diagrams in hardware IP specs."
+  }
+]

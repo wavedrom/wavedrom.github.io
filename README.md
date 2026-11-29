@@ -1,86 +1,91 @@
-![alt text](images/logo.png "logo")
+![WaveDrom](images/logo.svg)
 
-# WaveDrom editor
+# WaveDrom Website & Editor
 
-[WaveDromEditor](http://wavedrom.com/editor.html) is real-time editor of digital timing diagrams based on [WaveDrom](https://github.com/wavedrom/wavedrom) engine and [WaveJSON](https://github.com/wavedrom/schema/blob/master/WaveJSON.md) format.
+Source repository for [wavedrom.com](https://wavedrom.com) — the documentation site, ecosystem directory, and real-time [WaveDrom Editor](https://wavedrom.com/editor.html) for digital timing diagrams (`signal`), register & bitfield maps (`reg`), and combinational logic schematics (`assign`) powered by [WaveDrom](https://github.com/wavedrom/wavedrom) and [WaveJSON](https://github.com/wavedrom/schema/blob/master/WaveJSON.md).
 
-See [Tutorial](http://wavedrom.com/tutorial.html) for more examples.
-
-[Online editor](http://wavedrom.com/editor.html)
-
-![alt text](images/firefox_22.gif "firefox") 4+
-![alt text](images/chrome_22.gif "chrome") 10+
-![alt text](images/safari_22.gif "safari") 5.1+
-![alt text](images/opera_22.gif "opera") 12+
-![alt text](images/ie_22.gif "ie") 11+
-
-[Download editor](https://github.com/wavedrom/wavedrom.github.io/releases)  (Windows, Mac, Linux)
+- [Online Editor](https://wavedrom.com/editor.html)
+- [Timing Diagrams Tutorial](https://wavedrom.com/tutorial.html)
+- [Register & Bitfield Tutorial](https://wavedrom.com/tutorial-reg.html)
+- [Logic Schematics Tutorial](https://wavedrom.com/tutorial2.html)
+- [Ecosystem Directory](https://wavedrom.com/ecosystem.html)
+- [Desktop App Releases](https://github.com/wavedrom/wavedrom.github.io/releases) (Windows, macOS, Linux)
 
 ## Development
 
-* Install `nodejs` (v18+ recommended) from https://nodejs.org/ or via [nvm](https://github.com/nvm-sh/nvm)
-* `npm install` to install the development environment
-* `npm test` to lint `editor.js` and `init.js`
-
-### Updating the bundled WaveDrom engine
-
-The rendering engine (`wavedrom.min.js`) and skins (`skins/*.js`) served by
-`editor.html` are vendored copies of the `wavedrom` npm package. After bumping
-the `wavedrom` dependency in `package.json`, refresh the vendored copies:
+Requires **Node.js 22+** (`engines.node >= 22`).
 
 ```sh
 npm install
-cp node_modules/wavedrom/wavedrom.min.js wavedrom.min.js
-cp node_modules/wavedrom/skins/*.js skins/
+npm run build        # generate static HTML, CSS, and JS bundles
+npm run serve        # local preview server
+npm test             # ESLint (bin, lib, test) + Mocha unit tests
 ```
 
-## How to Build the Desktop Application
+Other scripts:
 
-The desktop app is packaged with [NW.js](https://nwjs.io/) for Windows, Mac
-and Linux.
+- `npm run build:dev` — unminified esbuild bundles for debugging
+- `npm run coverage` — Mocha tests with `c8` coverage report
+- `npm run ecosystem:collect` — refresh `data/ecosystem.json` metadata
 
-* `npm run build` (or `./build-wde.sh`) stages the app sources into `src/`,
-  downloads the matching NW.js runtimes, and produces distributable packages
-  under `build/`:
-  * `wavedrom-editor-v<version>-linux-x64.tar.gz`
-  * `wavedrom-editor-v<version>-win-x64.zip`
-  * `wavedrom-editor-v<version>-osx-x64.zip`
-  * `wavedrom-editor-v<version>-osx-arm64.zip`
+### Updating the bundled WaveDrom engine
 
-The NW.js version and app version are set at the bottom of `build-wde.sh`:
+`npm run build` automatically copies `wavedrom.min.js` and `skins/*.js` from `node_modules/wavedrom/` into the repository root and `skins/`. After bumping `wavedrom` in `package.json`:
 
 ```sh
-bash build.sh --name wavedrom-editor --nwversion v0.115.0 --version v3.7.0
+npm install
+npm run build
+npm test
 ```
 
-Update both values when bumping versions.
+## Building the Desktop Application (NW.js)
+
+The offline desktop app is packaged with [NW.js](https://nwjs.io/) for Windows, macOS, and Linux:
+
+```sh
+npm run build:wde    # runs ./build-wde.sh
+```
+
+This runs `npm run build`, stages assets into `src/`, downloads the matching NW.js runtimes, and writes distributable archives under `build/`:
+
+- `wavedrom-editor-v<version>-linux-x64.tar.gz`
+- `wavedrom-editor-v<version>-win-x64.zip`
+- `wavedrom-editor-v<version>-osx-x64.zip`
+- `wavedrom-editor-v<version>-osx-arm64.zip`
+
+Pass `--stage-only` to `./build-wde.sh` to populate `src/` without downloading NW.js.
+
+The NW.js and app versions are configured at the bottom of `build-wde.sh`:
+
+```sh
+bash build.sh --name wavedrom-editor --nwversion v0.115.0 --version v3.8.0
+```
 
 ## Releasing the Desktop Application (CLI)
 
-1. Bump the version in `package.json` and `WaveDromEditor/package.json`, and
-   update the `--version` (and `--nwversion` if needed) in `build-wde.sh`.
-2. Build the packages:
+1. Bump versions in `package.json`, `WaveDromEditor/package.json`, `service-worker.js` (`CACHE_NAME`), and `build-wde.sh` (`--version` / `--nwversion`).
+2. Build the site and desktop packages:
    ```sh
-   npm run build
+   npm run build:wde
+   npm test
    ```
-3. Tag the release:
+3. Tag and push the release:
    ```sh
-   git tag v3.7.0
-   git push origin v3.7.0
+   git tag v3.8.0
+   git push origin v3.8.0
    ```
-4. Publish the artifacts to [GitHub Releases](https://github.com/wavedrom/wavedrom.github.io/releases)
-   using the [`gh` CLI](https://cli.github.com/):
+4. Publish artifacts to [GitHub Releases](https://github.com/wavedrom/wavedrom.github.io/releases) via [`gh`](https://cli.github.com/):
    ```sh
-   gh release create v3.7.0 \
-     build/wavedrom-editor-v3.7.0-*.tar.gz \
-     build/wavedrom-editor-v3.7.0-*.zip \
-     --title "v3.7.0" \
+   gh release create v3.8.0 \
+     build/wavedrom-editor-v3.8.0-*.tar.gz \
+     build/wavedrom-editor-v3.8.0-*.zip \
+     --title "v3.8.0" \
      --notes-file TMP_RELEASE_NOTES.md
    ```
 
 ## Community
 
-Please use [WaveDrom user group](http://groups.google.com/group/wavedrom) for discussions, questions, ideas, whatever.
+Use the [WaveDrom User Group](https://groups.google.com/group/wavedrom) or [GitHub Issues](https://github.com/wavedrom/wavedrom/issues) for questions, discussions, and bug reports.
 
 ## License
 

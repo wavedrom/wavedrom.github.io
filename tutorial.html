@@ -1,582 +1,116 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Hitchhiker's Guide to the WaveDrom</title>
-  <link rel="shortcut icon" href="images/favicon.ico"/>
-  <script type="text/javascript" src="skins/default.js"></script>
-  <!--script type="text/javascript" src="skins/narrow.js"></script-->
-  <script type="text/javascript" src="wavedrom.min.js"></script>
-  <link href='https://fonts.googleapis.com/css?family=Roboto|Droid+Sans+Mono|Varela+Round' rel='stylesheet'>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitchhiker's Guide to the WaveDrom (signal)</title>
+<meta name="description" content="Interactive WaveDrom tutorial covering timing diagrams, clocks, groups, period/phase, arrows, and programmatic JavaScript WaveJSON.">
+<link rel="shortcut icon" href="images/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-  <script type="text/javascript" src="scripts/shCore.min.js"></script>
-  <script type="text/javascript" src="scripts/shBrushJScript.js"></script>
-  <link href="scripts/shCore.css" rel="stylesheet" type="text/css" />
-  <link href="scripts/shThemeDefault.css" rel="stylesheet" type="text/css" />
-
-  <link href="tutorial.css" media="screen" rel="stylesheet" type="text/css" />
+<script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get("theme");try{t=t||localStorage.getItem("wavedrom-ds-theme")}catch(e){}if(t==="light"||t==="dark")d.dataset.theme=t})();</script>
+<link rel="preload" href="assets/fonts/jura-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pt-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/zelenograd-fonts.css">
+<link rel="stylesheet" href="assets/css/zelenograd.css">
+<link rel="stylesheet" href="assets/css/codemirror.css">
+<link rel="stylesheet" href="assets/css/zelenograd.style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="skins/default.js"></script>
+<script src="skins/dark.js"></script>
+<script src="skins/narrow.js"></script>
+<script src="skins/lowkey.js"></script>
+<script src="wavedrom.min.js"></script>
+<script defer src="assets/js/site.js"></script>
 </head>
-
 <body>
-
-<div class="content">
-
-<h1>Hitchhiker's Guide to the WaveDrom</h1>
-
-<a href="https://wavedrom.com">WaveDrom</a> is a JavaScript application.
-WaveJSON is a format that describes Digital Timing Diagrams.
-WaveDrom renders the diagrams directly inside the browser.
-Element <span class="fixed">"signal"</span> is an array of WaveLanes.
-Each WaveLane has two mandatory fields: <span class="fixed">"name"</span>
- and <span class="fixed">"wave"</span>.
-
-<h2 id="the-signal">Step 1. The Signal</h2>
-
-Lets start with a quick example.
-Following code will create 1-bit signal named <span class="fixed">"Alfa"</span>
- that changes its state over time.
-
-<pre class="brush: js">
-{ signal: [{ name: "Alfa", wave: "01.zx=ud.23.456789" }] }
-</pre>
-
-Every character in the <span class="fixed">"wave"</span> string represents a single time period.
-Symbol <span class="fixed">"."</span> extends previous state for one more period.
-Here is how it looks:
-
-<script type="WaveDrom">
-{ signal: [{ name: "Alfa", wave: "01.zx=ud.23.456789" }] }
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%7B%20%22name%22%3A%20%22Alfa%22%2C%20%22wave%22%3A%20%2201.zx%3Dud.23.456789%22%20%7D%5D%20%7D%0A">Edit Me &gt;&gt;</a>
-
-
-<h2 id="adding-clock">Step 2. Adding Clock</h2>
-
-Digital clock is a special type of signal.
-It changes twice per time period and can have positive or negative polarity.
-It also can have an optional marker on the working edge.
-The clock's blocks can be mixed with other signal states to create the clock gating effects.
-Here is the code:
-
-<pre class="brush: js">
-{ signal: [
-  { name: "pclk", wave: 'p.......' },
-  { name: "Pclk", wave: 'P.......' },
-  { name: "nclk", wave: 'n.......' },
-  { name: "Nclk", wave: 'N.......' },
+<div class="ds-page" data-proto="zelenograd"><a class="ds-skip" href="#main">Skip to content</a><header class="ds-header"><a class="ds-brand" href="index.html"><img class="ds-logo" src="images/logo.svg" width="24" height="24" alt="" aria-hidden="true"/><span>WaveDrom</span></a><nav class="ds-nav" aria-label="Primary"><ul><li><a href="index.html" aria-current="undefined">Home</a></li><li><a href="editor.html" aria-current="undefined">Editor</a></li><li><a href="tutorial.html" aria-current="page">Timing</a></li><li><a href="tutorial-reg.html" aria-current="undefined">Registers</a></li><li><a href="tutorial2.html" aria-current="undefined">Schematics</a></li><li><a href="ecosystem.html" aria-current="undefined">Ecosystem</a></li></ul></nav><div class="ds-header-tools"><a class="ds-btn ds-btn-ghost" href="https://github.com/wavedrom/wavedrom" target="_blank" rel="noopener">GitHub</a><button type="button" class="ds-btn ds-btn-ghost" data-action="theme" aria-label="Cycle color theme (auto, light, dark)"><span class="ds-theme-label">Theme: auto</span></button></div></header><main class="ds-main" id="main"><section class="ds-hero"><div><p class="ds-kicker">Documentation · WaveJSON Guide</p><h1>Hitchhiker's Guide to the WaveDrom (signal)</h1><p class="ds-lead">Step-by-step reference for authoring digital timing diagrams (signal) and programmatic JavaScript WaveJSON.</p><div class="ds-actions"><a class="ds-btn ds-btn-primary" href="editor.html">Open Editor</a><a class="ds-btn ds-btn-ghost" href="tutorial-reg.html">Registers Tutorial →</a><a class="ds-btn ds-btn-ghost" href="tutorial2.html">Logic Schematics →</a></div></div></section><section class="ds-section" id="the-signal"><header class="ds-section-head"><span class="ds-section-num">1</span><p class="ds-kicker">Timing · Basics</p><h2>Signals & States</h2></header><div class="ds-prose"><p>The signal array defines waveform lanes. Each lane requires a name and a wave string where every character represents one clock period. A dot (.) extends the previous state; 0/1 draw binary levels; z draws high-impedance; x draws unknown; = and digits 2–9 draw colored data segments.</p></div><figure class="ds-editor ds-split" data-live="tutSignal"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutSignal" data-eager="1" tabindex="0" role="region" aria-label="WaveJSON source editor: tutSignal"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'Alfa', wave: '01.zx=ud.23.456789'}
+]}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutSignal"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'Alfa'%2C%20wave%3A%20'01.zx%3Dud.23.456789'%7D%0A%5D%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutSignal"></div></div><figcaption>Fig. 1.1 — Single-bit and multi-state signal wave characters.</figcaption></figure></section><section class="ds-section" id="adding-clock"><header class="ds-section-head"><span class="ds-section-num">2</span><p class="ds-kicker">Timing · Clocks</p><h2>Clocks & Gating</h2></header><div class="ds-prose"><p>Clock characters transition twice per cycle: p/n for positive/negative polarity, P/N for edge arrows. Combine clock characters with 0/1 levels to model clock gating.</p></div><figure class="ds-editor ds-split" data-live="timingClock"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="timingClock" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: timingClock"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'pclk', wave: 'p.......'},
+  {name: 'Pclk', wave: 'P.......'},
+  {name: 'nclk', wave: 'n.......'},
+  {name: 'Nclk', wave: 'N.......'},
   {},
-  { name: 'clk0', wave: 'phnlPHNL' },
-  { name: 'clk1', wave: 'xhlhLHl.' },
-  { name: 'clk2', wave: 'hpHplnLn' },
-  { name: 'clk3', wave: 'nhNhplPl' },
-  { name: 'clk4', wave: 'xlh.L.Hx' },
-]}
-</pre>
-
-and the rendered diagram:
-
-<script type="WaveDrom">
-{ signal: [
-  { name: "pclk", wave: 'p.......' },
-  { name: "Pclk", wave: 'P.......' },
-  { name: "nclk", wave: 'n.......' },
-  { name: "Nclk", wave: 'N.......' },
-  {},
-  { name: 'clk0', wave: 'phnlPHNL' },
-  { name: 'clk1', wave: 'xhlhLHl.' },
-  { name: 'clk2', wave: 'hpHplnLn' },
-  { name: 'clk3', wave: 'nhNhplPl' },
-  { name: 'clk4', wave: 'xlh.L.Hx' },
-]}
-</script>
-
-<a href="https://wavedrom.com/editor.html?{%20signal%3A%20[%0A%20%20{%20name%3A%20%22pclk%22%2C%20wave%3A%20%27p.......%27%20}%2C%0A%20%20{%20name%3A%20%22Pclk%22%2C%20wave%3A%20%27P.......%27%20}%2C%0A%20%20{%20name%3A%20%22nclk%22%2C%20wave%3A%20%27n.......%27%20}%2C%0A%20%20{%20name%3A%20%22Nclk%22%2C%20wave%3A%20%27N.......%27%20}%2C%0A%20%20{}%2C%0A%20%20{%20name%3A%20%27clk0%27%2C%20wave%3A%20%27phnlPHNL%27%20}%2C%0A%20%20{%20name%3A%20%27clk1%27%2C%20wave%3A%20%27xhlhLHl.%27%20}%2C%0A%20%20{%20name%3A%20%27clk2%27%2C%20wave%3A%20%27hpHplnLn%27%20}%2C%0A%20%20{%20name%3A%20%27clk3%27%2C%20wave%3A%20%27nhNhplPl%27%20}%2C%0A%20%20{%20name%3A%20%27clk4%27%2C%20wave%3A%20%27xlh.L.Hx%27%20}%2C%0A]}">Edit Me &gt;&gt;</a>
-
-
-
-<h2 id="putting-all-together">Step 3. Putting all together</h2>
-
-Typical timing diagram would have the clock and signals (wires).
-Multi-bit signals will try to grab the labels from <span class="fixed">"data"</span> array.
-
-<pre class="brush: js">
-{ signal: [
-  { name: "clk",  wave: "P......" },
-  { name: "bus",  wave: "x.==.=x", data: ["head", "body", "tail", "data"] },
-  { name: "wire", wave: "0.1..0." }
-]}
-</pre>
-<script type="WaveDrom">
-{ signal: [
-  { name: "clk",  wave: "P......" },
-  { name: "bus",  wave: "x.==.=x", data: ["head", "body", "tail", "data"] },
-  { name: "wire", wave: "0.1..0." }
-]}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%0A%20%20%7B%20%22name%22%3A%20%22clk%22%2C%20%20%22wave%22%3A%20%22P......%22%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22bus%22%2C%20%20%22wave%22%3A%20%22x.%3D%3D.%3Dx%22%2C%20%22data%22%3A%20%5B%22head%22%2C%20%22body%22%2C%20%22tail%22%2C%20%22data%22%5D%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22wire%22%2C%20%22wave%22%3A%20%220.1..0.%22%20%7D%0A%5D%7D%0A">Edit Me &gt;&gt;</a>
-
-
-<h2 id="spacers-and-gaps">Step 4. Spacers and Gaps</h2>
-
-<pre class="brush: js">
-{ signal: [
-  { name: "clk",         wave: "p.....|..." },
-  { name: "Data",        wave: "x.345x|=.x", data: ["head", "body", "tail", "data"] },
-  { name: "Request",     wave: "0.1..0|1.0" },
-  {},
-  { name: "Acknowledge", wave: "1.....|01." }
-]}
-</pre>
-<script type="WaveDrom">
-{ signal: [
-  { name: "clk",         wave: "p.....|..." },
-  { name: "Data",        wave: "x.345x|=.x", data: ["head", "body", "tail", "data"] },
-  { name: "Request",     wave: "0.1..0|1.0" },
-  {},
-  { name: "Acknowledge", wave: "1.....|01." }
-]}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%0A%20%20%7B%20%22name%22%3A%20%22clk%22%2C%20%20%20%20%20%20%20%20%20%22wave%22%3A%20%22p.....%7C...%22%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Data%22%2C%20%20%20%20%20%20%20%20%22wave%22%3A%20%22x.345x%7C%3D.x%22%2C%20%22data%22%3A%20%5B%22head%22%2C%20%22body%22%2C%20%22tail%22%2C%20%22data%22%5D%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Request%22%2C%20%20%20%20%20%22wave%22%3A%20%220.1..0%7C1.0%22%20%7D%2C%0A%20%20%7B%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Acknowledge%22%2C%20%22wave%22%3A%20%221.....%7C01.%22%20%7D%0A%5D%7D%0A">Edit Me &gt;&gt;</a>
-
-
-<h2 id="the-groups">Step 5. The groups</h2>
-
-WaveLanes can be united in named groups that are represented in form of arrays.
-
-<span class="fixed">['group name', {...}, {...}, ...]</span>
-
-The first entry of array is the group's name.
-
-The groups can be nested.
-
-<pre class="brush: js">
-{ signal: [
-  {    name: 'clk',   wave: 'p..Pp..P'},
+  {name: 'gate', wave: '0.1...0.'},
+  {name: 'gclk', wave: '0.p...0.'}
+]}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="timingClock"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'pclk'%2C%20wave%3A%20'p.......'%7D%2C%0A%20%20%7Bname%3A%20'Pclk'%2C%20wave%3A%20'P.......'%7D%2C%0A%20%20%7Bname%3A%20'nclk'%2C%20wave%3A%20'n.......'%7D%2C%0A%20%20%7Bname%3A%20'Nclk'%2C%20wave%3A%20'N.......'%7D%2C%0A%20%20%7B%7D%2C%0A%20%20%7Bname%3A%20'gate'%2C%20wave%3A%20'0.1...0.'%7D%2C%0A%20%20%7Bname%3A%20'gclk'%2C%20wave%3A%20'0.p...0.'%7D%0A%5D%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="timingClock"></div></div><figcaption>Fig. 2.1 — Positive/negative clocks, edge markers, and gated clock.</figcaption></figure></section><section class="ds-section" id="the-groups"><header class="ds-section-head"><span class="ds-section-num">3</span><p class="ds-kicker">Timing · Hierarchy</p><h2>Groups, Spacers & Gaps</h2></header><div class="ds-prose"><p>Group related signals in nested arrays starting with a group label string. Insert an empty object <code>{}</code> for a horizontal spacer lane, or <code>|</code> inside a wave string for a time gap.</p></div><div class="wd-stack"><figure class="ds-editor ds-split" data-live="tutGroups"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutGroups" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: tutGroups"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk', wave: 'p..Pp..P'},
   ['Master',
     ['ctrl',
       {name: 'write', wave: '01.0....'},
       {name: 'read',  wave: '0...1..0'}
     ],
-    {  name: 'addr',  wave: 'x3.x4..x', data: 'A1 A2'},
-    {  name: 'wdata', wave: 'x3.x....', data: 'D1'   },
+    {name: 'addr', wave: 'x3.x4..x', data: 'A1 A2'},
+    {name: 'wdata', wave: 'x3.x....', data: 'D1'}
   ],
   {},
   ['Slave',
     ['ctrl',
-      {name: 'ack',   wave: 'x01x0.1x'},
+      {name: 'ack', wave: 'x01x0.1x'}
     ],
-    {  name: 'rdata', wave: 'x.....4x', data: 'Q2'},
+    {name: 'rdata', wave: 'xxxxx4.x', data: 'Q2'}
   ]
-]}
-</pre>
-
-<script type="WaveDrom">
-{ signal: [
-  {    name: 'clk',   wave: 'p..Pp..P'},
-  ['Master',
-    ['ctrl',
-      {name: 'write', wave: '01.0....'},
-      {name: 'read',  wave: '0...1..0'}
-    ],
-    {  name: 'addr',  wave: 'x3.x4..x', data: 'A1 A2'},
-    {  name: 'wdata', wave: 'x3.x....', data: 'D1'   },
-  ],
+]}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutGroups"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20wave%3A%20'p..Pp..P'%7D%2C%0A%20%20%5B'Master'%2C%0A%20%20%20%20%5B'ctrl'%2C%0A%20%20%20%20%20%20%7Bname%3A%20'write'%2C%20wave%3A%20'01.0....'%7D%2C%0A%20%20%20%20%20%20%7Bname%3A%20'read'%2C%20%20wave%3A%20'0...1..0'%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%7Bname%3A%20'addr'%2C%20wave%3A%20'x3.x4..x'%2C%20data%3A%20'A1%20A2'%7D%2C%0A%20%20%20%20%7Bname%3A%20'wdata'%2C%20wave%3A%20'x3.x....'%2C%20data%3A%20'D1'%7D%0A%20%20%5D%2C%0A%20%20%7B%7D%2C%0A%20%20%5B'Slave'%2C%0A%20%20%20%20%5B'ctrl'%2C%0A%20%20%20%20%20%20%7Bname%3A%20'ack'%2C%20wave%3A%20'x01x0.1x'%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%7Bname%3A%20'rdata'%2C%20wave%3A%20'xxxxx4.x'%2C%20data%3A%20'Q2'%7D%0A%20%20%5D%0A%5D%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutGroups"></div></div><figcaption>Fig. 3.1 — Hierarchical Master/Slave signal groups with nested control buses.</figcaption></figure><figure class="ds-editor ds-split" data-live="timing"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="timing" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: timing"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk', wave: 'p.....|...'},
+  {name: 'dat', wave: 'x.345x|=.x', data: ['head', 'body', 'tail', 'data']},
+  {name: 'req', wave: '0.1..0|1.0'},
   {},
-  ['Slave',
-    ['ctrl',
-      {name: 'ack',   wave: 'x01x0.1x'},
-    ],
-    {  name: 'rdata', wave: 'x.....4x', data: 'Q2'},
-  ]
-]}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7Bsignal%3A%20%5B%0A%20%20%7B%20%20%20%20name%3A%20'clk'%2C%20%20%20wave%3A%20'p..Pp..P'%7D%2C%0A%20%20%5B'Master'%2C%0A%20%20%20%20%5B'ctrl'%2C%0A%20%20%20%20%20%20%7Bname%3A%20'write'%2C%20wave%3A%20'01.0....'%7D%2C%0A%20%20%20%20%20%20%7Bname%3A%20'read'%2C%20%20wave%3A%20'0...1..0'%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%7B%20%20name%3A%20'addr'%2C%20%20wave%3A%20'x3.x4..x'%2C%20data%3A%20'A1%20A2'%7D%2C%0A%20%20%20%20%7B%20%20name%3A%20'wdata'%2C%20wave%3A%20'x3.x....'%2C%20data%3A%20'D1'%20%20%20%7D%2C%0A%20%20%5D%2C%0A%20%20%7B%7D%2C%0A%20%20%5B'Slave'%2C%0A%20%20%20%20%5B'ctrl'%2C%0A%20%20%20%20%20%20%7Bname%3A%20'ack'%2C%20%20%20wave%3A%20'x01x0.1x'%7D%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20%7B%20%20name%3A%20'rdata'%2C%20wave%3A%20'x.....4x'%2C%20data%3A%20'Q2'%7D%2C%0A%20%20%5D%0A%5D%7D">Edit Me &gt;&gt;</a>
-
-
-
-<h2 id="period-and-phase">Step 6. Period and Phase</h2>
-
-<span class="fixed">"period"</span> and <span class="fixed">"phase"</span> parameters can be used to adjust each WaveLane.
-
-<h3>DDR Read transaction</h3>
-
-<pre class="brush: js">
-{ signal: [
-  { name: "CK",   wave: "P.......",                                              period: 2  },
-  { name: "CMD",  wave: "x.3x=x4x=x=x=x=x", data: "RAS NOP CAS NOP NOP NOP NOP", phase: 0.5 },
-  { name: "ADDR", wave: "x.=x..=x........", data: "ROW COL",                     phase: 0.5 },
-  { name: "DQS",  wave: "z.......0.1010z." },
-  { name: "DQ",   wave: "z.........5555z.", data: "D0 D1 D2 D3" }
-]}
-</pre>
-<script type="WaveDrom">
-{ signal: [
-  { name: "CK",   wave: "P.......",                                              period: 2  },
-  { name: "CMD",  wave: "x.3x=x4x=x=x=x=x", data: "RAS NOP CAS NOP NOP NOP NOP", phase: 0.5 },
-  { name: "ADDR", wave: "x.=x..=x........", data: "ROW COL",                     phase: 0.5 },
-  { name: "DQS",  wave: "z.......0.1010z." },
-  { name: "DQ",   wave: "z.........5555z.", data: "D0 D1 D2 D3" }
-]}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%0A%20%20%7B%20%22name%22%3A%20%22CK%22%2C%20%20%22wave%22%3A%20%22P.......%22%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22period%22%3A2%20%20%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22CMD%22%2C%20%22wave%22%3A%20%22x.3x%3Dx4x%3Dx%3Dx%3Dx%3Dx%22%2C%20%22data%22%20%3A%20%22RAS%20NOP%20CAS%20NOP%20NOP%20NOP%20NOP%22%2C%20%22phase%22%20%3A0.5%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22ADDR%22%2C%22wave%22%3A%20%22x.%3Dx..%3Dx........%22%2C%20%22data%22%20%3A%20%22ROW%20COL%22%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22phase%22%20%3A0.5%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22DQS%22%2C%20%22wave%22%3A%20%22z.......0.1010z.%22%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22DQ%22%2C%20%20%22wave%22%3A%20%22z.........5555z.%22%2C%20%22data%22%20%3A%20%22D0%20D1%20D2%20D3%22%20%7D%0A%5D%7D%0A">Edit Me &gt;&gt;</a>
-
-
-<h2>Step 7.The config{} property</h2>
-
-The <span class="fixed">config:{...}</span> property controls different aspects of rendering.
-
-<h3>hscale</h3>
-
-<span class="fixed">config:{hscale:#}</span> property controls the horizontal scale of the diagram. User can put any integer number greater than 0.
-
-<pre class="brush: js">
-{ signal: [
-  { name: "clk",     wave: "p...." },
-  { name: "Data",    wave: "x345x",  data: ["head", "body", "tail"] },
-  { name: "Request", wave: "01..0" }
-  ],
-  config: { hscale: 1 }
-}
-</pre>
-
-<h3>hscale = 1 (default)</h3>
-
-<script type="WaveDrom">
-{ signal: [
-  { name: "clk",     wave: "p...." },
-  { name: "Data",    wave: "x345x",  data: ["head", "body", "tail"] },
-  { name: "Request", wave: "01..0" }
-  ],
-  config: { hscale: 1 }
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%0A%20%20%7B%20%22name%22%3A%20%22clk%22%2C%20%20%20%20%20%20%20%20%20%22wave%22%3A%20%22p....%22%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Data%22%2C%20%20%20%20%20%20%20%20%22wave%22%3A%20%22x345x%22%2C%20%22data%22%3A%20%5B%22head%22%2C%20%22body%22%2C%20%22tail%22%5D%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Request%22%2C%20%20%20%20%20%22wave%22%3A%20%2201..0%22%20%7D%0A%5D%2C%0A%20%20%22config%22%20%3A%20%7B%20%22hscale%22%20%3A%201%20%7D%0A%7D%0A">Edit Me &gt;&gt;</a>
-
-<h3>hscale = 2</h3>
-
-<script type="WaveDrom">
-{ "signal" : [
-  { "name": "clk",         "wave": "p...." },
-  { "name": "Data",        "wave": "x345x", "data": ["head", "body", "tail"] },
-  { "name": "Request",     "wave": "01..0" }
+  {name: 'ack', wave: '1.....|01.'}
 ],
-  "config" : { "hscale" : 2 }
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%0A%20%20%7B%20%22name%22%3A%20%22clk%22%2C%20%20%20%20%20%20%20%20%20%22wave%22%3A%20%22p....%22%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Data%22%2C%20%20%20%20%20%20%20%20%22wave%22%3A%20%22x345x%22%2C%20%22data%22%3A%20%5B%22head%22%2C%20%22body%22%2C%20%22tail%22%5D%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Request%22%2C%20%20%20%20%20%22wave%22%3A%20%2201..0%22%20%7D%0A%5D%2C%0A%20%20%22config%22%20%3A%20%7B%20%22hscale%22%20%3A%202%20%7D%0A%7D%0A">Edit Me &gt;&gt;</a>
-
-<h3>hscale = 3</h3>
-
-<script type="WaveDrom">
-{ "signal" : [
-  { "name": "clk",         "wave": "p...." },
-  { "name": "Data",        "wave": "x345x", "data": ["head", "body", "tail"] },
-  { "name": "Request",     "wave": "01..0" }
+head: {text: 'Request / acknowledge', tick: 0},
+foot: {text: 'Figure 1'}
+}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="timing"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20wave%3A%20'p.....%7C...'%7D%2C%0A%20%20%7Bname%3A%20'dat'%2C%20wave%3A%20'x.345x%7C%3D.x'%2C%20data%3A%20%5B'head'%2C%20'body'%2C%20'tail'%2C%20'data'%5D%7D%2C%0A%20%20%7Bname%3A%20'req'%2C%20wave%3A%20'0.1..0%7C1.0'%7D%2C%0A%20%20%7B%7D%2C%0A%20%20%7Bname%3A%20'ack'%2C%20wave%3A%20'1.....%7C01.'%7D%0A%5D%2C%0Ahead%3A%20%7Btext%3A%20'Request%20%2F%20acknowledge'%2C%20tick%3A%200%7D%2C%0Afoot%3A%20%7Btext%3A%20'Figure%201'%7D%0A%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="timing"></div></div><figcaption>Fig. 3.2 — Gap markers (|), spacer lane ({}), and data labels.</figcaption></figure><div class="ds-prose"><p>When using WaveJSON as a protocol or sequencer specification, a single waveform often represents multiple phases, repeatable sub-sequences, or variable-length wait intervals. A top-level <code>gaps</code> string places diagram-wide vertical markers across every lane at once—space-separated per cycle using <code>.</code> (none), <code>0 1 2 3 |</code> (dividers), <code>[ ] ( ) )( (( ))</code> (phase/sequence brackets), and <code>s</code> (full-height squiggle gap). See <a class="ds-link" href="https://observablehq.com/@drom/sekvenco" target="_blank" rel="noopener">Sekvenco (WaveJSON as executable spec) →</a>.</p></div><figure class="ds-editor ds-split" data-live="tutGaps"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutGaps" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: tutGaps"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk',  wave: 'p..........'},
+  {name: 'req',  wave: '01..0.1..0.'},
+  {name: 'data', wave: 'x345x.678x.', data: ['A', 'B', 'C', 'D', 'E', 'F']}
 ],
-  "config" : { "hscale" : 3 }
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20%22signal%22%20%3A%20%5B%0A%20%20%7B%20%22name%22%3A%20%22clk%22%2C%20%20%20%20%20%20%20%20%20%22wave%22%3A%20%22p....%22%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Data%22%2C%20%20%20%20%20%20%20%20%22wave%22%3A%20%22x345x%22%2C%20%22data%22%3A%20%5B%22head%22%2C%20%22body%22%2C%20%22tail%22%5D%20%7D%2C%0A%20%20%7B%20%22name%22%3A%20%22Request%22%2C%20%20%20%20%20%22wave%22%3A%20%2201..0%22%20%7D%0A%5D%2C%0A%20%20%22config%22%20%3A%20%7B%20%22hscale%22%20%3A%203%20%7D%0A%7D%0A">Edit Me &gt;&gt;</a>
-
-<h3>skin</h3>
-
-<span class="fixed">config:{skin:'...'}</span> property can be used to select the <a href="https://github.com/wavedrom/wavedrom/tree/trunk/unpacked">WaveDrom skin</a>.
-The property works only inside the first timing diagram on the page.
-<a href="https://wavedrom.com/editor.html">WaveDrom Editor<a> includes two standard skins: <span class="fixed">'default'</span> and <span class="fixed">'narrow'</span>
-
-<h3>head/foot</h3>
-
-<span class="fixed">head:{...}</span> and <span class="fixed">foot:{...}</span> properties define the content of the area above and below the timing diagram.
-
-<h4>tick</h4>
--adds timeline labels aligned to vertical markers.
-
-<h4>tock</h4>
--adds timeline labels between the vertical markers.
-
-<h4>text</h4>
--adds title / caption text.
-
-<h4>every</h4>
--render ticks and tocks only once every N cycle
-
-<pre class="brush: js">
-{signal: [
-  {name:'clk',         wave: 'p....' },
-  {name:'Data',        wave: 'x345x', data: 'a b c' },
-  {name:'Request',     wave: '01..0' }
+gaps: '. ( . . ) s [ . . ] .'
+}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutGaps"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20%20wave%3A%20'p..........'%7D%2C%0A%20%20%7Bname%3A%20'req'%2C%20%20wave%3A%20'01..0.1..0.'%7D%2C%0A%20%20%7Bname%3A%20'data'%2C%20wave%3A%20'x345x.678x.'%2C%20data%3A%20%5B'A'%2C%20'B'%2C%20'C'%2C%20'D'%2C%20'E'%2C%20'F'%5D%7D%0A%5D%2C%0Agaps%3A%20'.%20(%20.%20.%20)%20s%20%5B%20.%20.%20%5D%20.'%0A%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutGaps"></div></div><figcaption>Fig. 3.3 — Sequence brackets and full-height squiggle gap via top-level gaps.</figcaption></figure></div></section><section class="ds-section" id="period-and-phase"><header class="ds-section-head"><span class="ds-section-num">4</span><p class="ds-kicker">Timing · Multi-Rate</p><h2>Period, Phase & Config</h2></header><div class="ds-prose"><p>Use period to stretch a lane across multiple base cycles and phase to shift transitions (for example, 0.5 for half-cycle DDR alignment). Use config.hscale to adjust horizontal scaling and head/foot for cycle numbers.</p></div><div class="wd-stack"><figure class="ds-editor ds-split" data-live="tutPeriodPhase"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutPeriodPhase" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: tutPeriodPhase"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'CK',   wave: 'P.......', period: 2},
+  {name: 'CMD',  wave: 'x.3x=x4x=x=x=x=x', data: 'RAS NOP CAS NOP NOP NOP NOP', phase: 0.5},
+  {name: 'ADDR', wave: 'x.=x..=x........', data: 'ROW COL', phase: 0.5},
+  {name: 'DQS',  wave: 'z.......0.1010z.'},
+  {name: 'DQ',   wave: 'z.........5555z.', data: 'D0 D1 D2 D3'}
+]}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutPeriodPhase"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'CK'%2C%20%20%20wave%3A%20'P.......'%2C%20period%3A%202%7D%2C%0A%20%20%7Bname%3A%20'CMD'%2C%20%20wave%3A%20'x.3x%3Dx4x%3Dx%3Dx%3Dx%3Dx'%2C%20data%3A%20'RAS%20NOP%20CAS%20NOP%20NOP%20NOP%20NOP'%2C%20phase%3A%200.5%7D%2C%0A%20%20%7Bname%3A%20'ADDR'%2C%20wave%3A%20'x.%3Dx..%3Dx........'%2C%20data%3A%20'ROW%20COL'%2C%20phase%3A%200.5%7D%2C%0A%20%20%7Bname%3A%20'DQS'%2C%20%20wave%3A%20'z.......0.1010z.'%7D%2C%0A%20%20%7Bname%3A%20'DQ'%2C%20%20%20wave%3A%20'z.........5555z.'%2C%20data%3A%20'D0%20D1%20D2%20D3'%7D%0A%5D%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutPeriodPhase"></div></div><figcaption>Fig. 4.1 — DDR read transaction using period: 2 and phase: 0.5.</figcaption></figure><figure class="ds-editor ds-split" data-live="tutConfig"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutConfig" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: tutConfig"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk',  wave: 'p....'},
+  {name: 'Data', wave: 'x345x', data: 'a b c'},
+  {name: 'Head', wave: '01..0'}
 ],
- head:{
-   text:'WaveDrom example',
-   tick:0,
-   every:2
- },
- foot:{
-   text:'Figure 100',
-   tock:9
- },
-}
-</pre>
-
-<script type="WaveDrom">
-{signal: [
-  {name:'clk',         wave: 'p....' },
-  {name:'Data',        wave: 'x345x', data: 'a b c' },
-  {name:'Request',     wave: '01..0' }
+config: {hscale: 2},
+head: {text: 'hscale = 2', tick: 0, every: 2},
+foot: {text: 'cycles', tock: 9}
+}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutConfig"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20%20wave%3A%20'p....'%7D%2C%0A%20%20%7Bname%3A%20'Data'%2C%20wave%3A%20'x345x'%2C%20data%3A%20'a%20b%20c'%7D%2C%0A%20%20%7Bname%3A%20'Head'%2C%20wave%3A%20'01..0'%7D%0A%5D%2C%0Aconfig%3A%20%7Bhscale%3A%202%7D%2C%0Ahead%3A%20%7Btext%3A%20'hscale%20%3D%202'%2C%20tick%3A%200%2C%20every%3A%202%7D%2C%0Afoot%3A%20%7Btext%3A%20'cycles'%2C%20tock%3A%209%7D%0A%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutConfig"></div></div><figcaption>Fig. 4.2 — Horizontal scaling (hscale: 2) with head tick and foot tock counters.</figcaption></figure></div></section><section class="ds-section" id="arrows"><header class="ds-section-head"><span class="ds-section-num">5</span><p class="ds-kicker">Timing · Causality</p><h2>Arrows, Edges & Handshakes</h2></header><div class="ds-prose"><p>Attach single-character node identifiers along a lane via the <code>node</code> property, then connect nodes in the <code>edge</code> array using spline (<code>~></code>) or straight (<code>-></code>) arrow syntax with optional labels.</p></div><div class="wd-stack"><figure class="ds-editor ds-split" data-live="timingArrows"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="timingArrows" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: timingArrows"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk', wave: 'p.......'},
+  {name: 'req', wave: '01..0...', node: '.a..b...'},
+  {name: 'ack', wave: '0..1..0.', node: '...c..d.'}
 ],
- head:{
-   text:'WaveDrom example',
-   tick:0,
-   every:2
- },
- foot:{
-   text:'Figure 100',
-   tock:9
- },
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%27clk%27%2C%20%20%20%20%20%20%20%20%20wave%3A%20%27p....%27%20%7D%2C%0A%20%20%7Bname%3A%27Data%27%2C%20%20%20%20%20%20%20%20wave%3A%20%27x345x%27%2C%20data%3A%20%27a%20b%20c%27%20%7D%2C%0A%20%20%7Bname%3A%27Request%27%2C%20%20%20%20%20wave%3A%20%2701..0%27%20%7D%0A%5D%2C%0A%20head%3A%7B%0A%20%20%20text%3A%27WaveDrom%20example%27%2C%0A%20%20%20tick%3A0%2C%0A%20%20%20every%3A2%0A%20%7D%2C%0A%20foot%3A%7B%0A%20%20%20text%3A%27Figure%20100%27%2C%0A%20%20%20tock%3A9%0A%20%7D%2C%0A%7D">Edit Me &gt;&gt;</a>
-
-<p>
-<span class="fixed">head</span>/
-<span class="fixed">foot</span> text has all properties of SVG text. Standard SVG
-<span class="fixed">tspan</span> attributes can be used to modify default properties of text. <a href="http://www.jsonml.org">JsonML</a> markup language used to represent SVG text content. Several predefined styles can be used and intermixed:
-
-<p>
-<span class="fixed">h1</span>
-<span class="fixed">h2</span>
-<span class="fixed">h3</span>
-<span class="fixed">h4</span>
-<span class="fixed">h5</span>
-<span class="fixed">h6</span> -- predefined font sizes.
-
-<p>
-<span class="fixed">muted</span>
-<span class="fixed">warning</span>
-<span class="fixed">error</span>
-<span class="fixed">info</span>
-<span class="fixed">success</span> -- font color styles.
-
-<p>
-Other SVG <span class="fixed">tspan</span> attributes can be used in freestyle as shown below.
-
-<pre class="brush: js">
-{signal: [
-  {name:'clk', wave: 'p.....PPPPp....' },
-  {name:'dat', wave: 'x....2345x.....', data: 'a b c d' },
-  {name:'req', wave: '0....1...0.....' }
+edge: [
+  'a~&gt;c t_ack',
+  'b~&gt;d t_rel'
+]}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="timingArrows"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20wave%3A%20'p.......'%7D%2C%0A%20%20%7Bname%3A%20'req'%2C%20wave%3A%20'01..0...'%2C%20node%3A%20'.a..b...'%7D%2C%0A%20%20%7Bname%3A%20'ack'%2C%20wave%3A%20'0..1..0.'%2C%20node%3A%20'...c..d.'%7D%0A%5D%2C%0Aedge%3A%20%5B%0A%20%20'a~%3Ec%20t_ack'%2C%0A%20%20'b~%3Ed%20t_rel'%0A%5D%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="timingArrows"></div></div><figcaption>Fig. 5.1 — Request-to-acknowledge causal arrows with timing labels.</figcaption></figure><div class="ds-prose"><p>In ready/valid protocols, tracing which cycle actually transfers a beat versus when a sender is stalled quickly turns dense if drawn with arrows alone. Placing <code>over</code> and <code>under</code> bars directly on the handshake lanes keeps the causal story readable at a glance: <code>over</code> marks each active beat from assertion to acceptance with a corner serif at the transfer edge, while <code>under</code> flags backpressure stall cycles (digits <code>1..8</code> select color, <code>.</code> extends, <code>0</code> ends). See <a class="ds-link" href="https://observablehq.com/@drom/handshake-annotation" target="_blank" rel="noopener">ObservableHQ Handshake Annotation notebook →</a>.</p></div><figure class="ds-editor ds-split" data-live="tutHandshake"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutHandshake" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: tutHandshake"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk',   wave: 'p..........'},
+  {name: 'valid', wave: '01...01..0.', over:  '03.4.06..0.'},
+  {name: 'ready', wave: '10101.0.1..', under: '0202002.0..'},
+  {name: 'data',  wave: 'x3.4.x6..x.', data: ['D0', 'D1', 'D2']}
 ],
-head: {text:
-  ['tspan',
-    ['tspan', {class:'error h1'}, 'error '],
-    ['tspan', {class:'warning h2'}, 'warning '],
-    ['tspan', {class:'info h3'}, 'info '],
-    ['tspan', {class:'success h4'}, 'success '],
-    ['tspan', {class:'muted h5'}, 'muted '],
-    ['tspan', {class:'h6'}, 'h6 '],
-    'default ',
-    ['tspan', {fill:'pink', 'font-weight':'bold', 'font-style':'italic'}, 'pink-bold-italic']
-  ]
-},
-foot: {text:
-  ['tspan', 'E=mc',
-    ['tspan', {dy:'-5'}, '2'],
-    ['tspan', {dy: '5'}, '. '],
-    ['tspan', {'font-size':'25'}, 'B '],
-    ['tspan', {'text-decoration':'overline'},'over '],
-    ['tspan', {'text-decoration':'underline'},'under '],
-    ['tspan', {'baseline-shift':'sub'}, 'sub '],
-    ['tspan', {'baseline-shift':'super'}, 'super ']
-  ],tock:-5
-}
-}
-</pre>
-
-<script type="WaveDrom">
-{signal: [
-  {name:'clk', wave: 'p.....PPPPp....' },
-  {name:'dat', wave: 'x....2345x.....', data: 'a b c d' },
-  {name:'req', wave: '0....1...0.....' }
-],
-head: {text:
-  ['tspan',
-    ['tspan', {class:'error h1'}, 'error '],
-    ['tspan', {class:'warning h2'}, 'warning '],
-    ['tspan', {class:'info h3'}, 'info '],
-    ['tspan', {class:'success h4'}, 'success '],
-    ['tspan', {class:'muted h5'}, 'muted '],
-    ['tspan', {class:'h6'}, 'h6 '],
-    'default ',
-    ['tspan', {fill:'pink', 'font-weight':'bold', 'font-style':'italic'}, 'pink-bold-italic']
-  ]
-},
-foot: {text:
-  ['tspan', 'E=mc',
-    ['tspan', {dy:'-5'}, '2'],
-    ['tspan', {dy: '5'}, '. '],
-    ['tspan', {'font-size':'25'}, 'B '],
-    ['tspan', {'text-decoration':'overline'},'over '],
-    ['tspan', {'text-decoration':'underline'},'under '],
-    ['tspan', {'baseline-shift':'sub'}, 'sub '],
-    ['tspan', {'baseline-shift':'super'}, 'super ']
-  ],tock:-5
-}
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A'clk'%2C%20wave%3A%20'p.....PPPPp....'%20%7D%2C%0A%20%20%7Bname%3A'dat'%2C%20wave%3A%20'x....2345x.....'%2C%20data%3A%20'a%20b%20c%20d'%20%7D%2C%0A%20%20%7Bname%3A'req'%2C%20wave%3A%20'0....1...0.....'%20%7D%0A%5D%2C%0Ahead%3A%20%7Btext%3A%0A%20%20%5B'tspan'%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bclass%3A'error%20h1'%7D%2C%20'error%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bclass%3A'warning%20h2'%7D%2C%20'warning%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bclass%3A'info%20h3'%7D%2C%20'info%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bclass%3A'success%20h4'%7D%2C%20'success%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bclass%3A'muted%20h5'%7D%2C%20'muted%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bclass%3A'h6'%7D%2C%20'h6%20'%5D%2C%0A%20%20%20%20'default%20'%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bfill%3A'pink'%2C%20'font-weight'%3A'bold'%2C%20'font-style'%3A'italic'%7D%2C%20'pink-bold-italic'%5D%0A%20%20%5D%0A%7D%2C%0Afoot%3A%20%7Btext%3A%0A%20%20%5B'tspan'%2C%20'E%3Dmc'%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bdy%3A'-5'%7D%2C%20'2'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7Bdy%3A%20'5'%7D%2C%20'.%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7B'font-size'%3A'25'%7D%2C%20'B%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7B'text-decoration'%3A'overline'%7D%2C'over%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7B'text-decoration'%3A'underline'%7D%2C'under%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7B'baseline-shift'%3A'sub'%7D%2C%20'sub%20'%5D%2C%0A%20%20%20%20%5B'tspan'%2C%20%7B'baseline-shift'%3A'super'%7D%2C%20'super%20'%5D%0A%20%20%5D%2Ctock%3A-5%0A%7D%0A%7D%0A">Edit Me &gt;&gt;</a>
-
-<h2 id="arrows">Step 8. Arrows</h2>
-
-<h3>Splines</h3>
-
-<pre>
- ~    -~
-<~>  <-~>
- ~>   -~>  ~->
-</pre>
-
-<pre class="brush: js">
-{ signal: [
-  { name: 'A', wave: '01........0....',  node: '.a........j' },
-  { name: 'B', wave: '0.1.......0.1..',  node: '..b.......i' },
-  { name: 'C', wave: '0..1....0...1..',  node: '...c....h..' },
-  { name: 'D', wave: '0...1..0.....1.',  node: '....d..g...' },
-  { name: 'E', wave: '0....10.......1',  node: '.....ef....' }
-  ],
-  edge: [
-    'a~b t1', 'c-~a t2', 'c-~>d time 3', 'd~-e',
-    'e~>f', 'f->g', 'g-~>h', 'h~>i some text', 'h~->j'
-  ]
-}
-</pre>
-
-<script type="WaveDrom">
-{ signal: [
-  { name: 'A', wave: '01........0....',  node: '.a........j' },
-  { name: 'B', wave: '0.1.......0.1..',  node: '..b.......i' },
-  { name: 'C', wave: '0..1....0...1..',  node: '...c....h..' },
-  { name: 'D', wave: '0...1..0.....1.',  node: '....d..g...' },
-  { name: 'E', wave: '0....10.......1',  node: '.....ef....' }
-  ],
-  edge: [
-    'a~b t1', 'c-~a t2', 'c-~>d time 3', 'd~-e',
-    'e~>f', 'f->g', 'g-~>h', 'h~>i some text', 'h~->j'
-  ]
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20signal%3A%20%5B%0A%20%20%7B%20name%3A%20'A'%2C%20wave%3A%20'01........0....'%2C%20%20node%3A%20'.a........j'%20%7D%2C%0A%20%20%7B%20name%3A%20'B'%2C%20wave%3A%20'0.1.......0.1..'%2C%20%20node%3A%20'..b.......i'%20%7D%2C%0A%20%20%7B%20name%3A%20'C'%2C%20wave%3A%20'0..1....0...1..'%2C%20%20node%3A%20'...c....h..'%20%7D%2C%0A%20%20%7B%20name%3A%20'D'%2C%20wave%3A%20'0...1..0.....1.'%2C%20%20node%3A%20'....d..g...'%20%7D%2C%0A%20%20%7B%20name%3A%20'E'%2C%20wave%3A%20'0....10.......1'%2C%20%20node%3A%20'.....ef....'%20%7D%0A%5D%2C%0Aedge%3A%20%5B'a~b%20t1'%2C%20'c-~a%20t2'%2C%20'c-~%3Ed%20time%203'%2C%20'd~-e'%2C%20'e~%3Ef'%2C%20'f-%3Eg'%2C%20'g-~%3Eh'%2C%20'h~%3Ei%20some%20text'%2C%20'h~-%3Ej'%5D%0A%7D%0A">Edit Me &gt;&gt;</a>
-
-
-<h3>Sharp lines</h3>
-
-<pre>
- -   -|   -|-
-<-> <-|> <-|->
- ->  -|>  -|->  |->
- +
-</pre>
-
-<pre class="brush: js">
-{ signal: [
-  { name: 'A', wave: '01..0..',  node: '.a..e..' },
-  { name: 'B', wave: '0.1..0.',  node: '..b..d.', phase:0.5 },
-  { name: 'C', wave: '0..1..0',  node: '...c..f' },
-  {                              node: '...g..h' },
-  {                              node: '...I..J',  phase:0.5 },
-  { name: 'D', wave: '0..1..0',  phase:0.5 }
-  ],
-  edge: [
-    'b-|a t1', 'a-|c t2', 'b-|-c t3', 'c-|->e t4', 'e-|>f more text',
-    'e|->d t6', 'c-g', 'f-h', 'g<->h 3 ms', 'I+J 5 ms'
-  ]
-}
-</pre>
-
-<script type="WaveDrom">
-{ signal: [
-  { name: 'A', wave: '01..0..',  node: '.a..e..' },
-  { name: 'B', wave: '0.1..0.',  node: '..b..d.', phase:0.5 },
-  { name: 'C', wave: '0..1..0',  node: '...c..f' },
-  {                              node: '...g..h' },
-  {                              node: '...I..J',  phase:0.5 },
-  { name: 'D', wave: '0..1..0',  phase:0.5 }
-  ],
-  edge: [
-    'b-|a t1', 'a-|c t2', 'b-|-c t3', 'c-|->e t4', 'e-|>f more text',
-    'e|->d t6', 'c-g', 'f-h', 'g<->h 3 ms', 'I+J 5 ms'
-  ]
-}
-</script>
-
-<a href="https://wavedrom.com/editor.html?%7B%20signal%3A%20%5B%0A%20%20%7B%20name%3A%20%27A%27%2C%20wave%3A%20%2701..0..%27%2C%20%20node%3A%20%27.a..e..%27%20%7D%2C%0A%20%20%7B%20name%3A%20%27B%27%2C%20wave%3A%20%270.1..0.%27%2C%20%20node%3A%20%27..b..d.%27%2C%20phase%3A0.5%20%7D%2C%0A%20%20%7B%20name%3A%20%27C%27%2C%20wave%3A%20%270..1..0%27%2C%20%20node%3A%20%27...c..f%27%20%7D%2C%0A%20%20%7B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20node%3A%20%27...g..h%27%20%7D%2C%0A%20%20%7B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20node%3A%20%27...I..J%27%2C%20%20phase%3A0.5%20%7D%2C%0A%20%20%7B%20name%3A%20%27D%27%2C%20wave%3A%20%270..1..0%27%2C%20%20phase%3A0.5%20%7D%0A%20%20%5D%2C%0A%20%20edge%3A%20%5B%0A%20%20%20%20%27b-%7Ca%20t1%27%2C%20%27a-%7Cc%20t2%27%2C%20%27b-%7C-c%20t3%27%2C%20%27c-%7C-%3Ee%20t4%27%2C%20%27e-%7C%3Ef%20more%20text%27%2C%0A%20%20%20%20%27e%7C-%3Ed%20t6%27%2C%20%27c-g%27%2C%20%27f-h%27%2C%20%27g%3C-%3Eh%203%20ms%27%2C%20%27I%2BJ%205%20ms%27%0A%20%20%5D%0A%7D">Edit Me &gt;&gt;</a>
-
-<h2 id="some-code">Step 9. Some code</h2>
-
-<pre class="brush: js" type="WaveDrom">
-(function (bits, ticks) {
-  var i, t, gray, state, data = [], arr = [];
-  for (i = 0; i < bits; i++) {
-    arr.push({name: i + '', wave: ''});
-    state = 1;
-    for (t = 0; t < ticks; t++) {
-      data.push(t + '');
-      gray = (((t >> 1) ^ t) >> i) & 1;
-      arr[i].wave += (gray === state) ? '.' : gray + '';
-      state = gray;
+head: {text: 'Valid / Ready Handshake — over &amp; under Annotations', tick: 0}
+}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutHandshake"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20%20%20wave%3A%20'p..........'%7D%2C%0A%20%20%7Bname%3A%20'valid'%2C%20wave%3A%20'01...01..0.'%2C%20over%3A%20%20'03.4.06..0.'%7D%2C%0A%20%20%7Bname%3A%20'ready'%2C%20wave%3A%20'10101.0.1..'%2C%20under%3A%20'0202002.0..'%7D%2C%0A%20%20%7Bname%3A%20'data'%2C%20%20wave%3A%20'x3.4.x6..x.'%2C%20data%3A%20%5B'D0'%2C%20'D1'%2C%20'D2'%5D%7D%0A%5D%2C%0Ahead%3A%20%7Btext%3A%20'Valid%20%2F%20Ready%20Handshake%20%E2%80%94%20over%20%26%20under%20Annotations'%2C%20tick%3A%200%7D%0A%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutHandshake"></div></div><figcaption>Fig. 5.2 — Valid/ready handshake beats (over with transfer serif) and stall cycles (under).</figcaption></figure></div></section><section class="ds-section" id="piecewise"><header class="ds-section-head"><span class="ds-section-num">6</span><p class="ds-kicker">Timing · Analog</p><h2>Piecewise-Linear (PWL) Waveforms</h2></header><div class="ds-prose"><p>Pass <code>['pw', {d: '...'}]</code> as a lane wave to draw piecewise-linear and smooth analog waveforms using SVG path commands (<code>M/L/H/V/Q/T/A</code>) in cycle (X) and logic-level (Y: 0..1) coordinates. See <a class="ds-link" href="https://observablehq.com/@drom/piecewise" target="_blank" rel="noopener">ObservableHQ PWL notebook →</a> for more examples.</p></div><figure class="ds-editor ds-split" data-live="tutPwl"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="tutPwl" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: tutPwl"><pre class="wd-code-preview"><code>{signal: [
+  {name: 'clk',  wave: 'p.......'},
+  {name: 'slew', wave: ['pw', {d: 'M 0,0 h 1 l 0.5,1 h 2 l 0.5,-1 h 1 l 0.5,1 h 2.5'}]},
+  {name: 'rc',   wave: ['pw', {d: 'M 0,0 Q 0.4,1 2,1 Q 2.4,0 4,0 Q 4.4,1 6,1 Q 6.4,0 8,0'}]},
+  {name: 'ramp', wave: ['pw', {d: 'M 0,0 L 2,1 2,0 4,1 4,0 6,1 6,0 8,1'}]},
+  {name: 'sine', wave: ['pw', {d: 'M 0,0.5 q 0.5,1 1,0 t 1,0 1,0 1,0 1,0 1,0 1,0 1,0'}]}
+]}</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="tutPwl"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?%7Bsignal%3A%20%5B%0A%20%20%7Bname%3A%20'clk'%2C%20%20wave%3A%20'p.......'%7D%2C%0A%20%20%7Bname%3A%20'slew'%2C%20wave%3A%20%5B'pw'%2C%20%7Bd%3A%20'M%200%2C0%20h%201%20l%200.5%2C1%20h%202%20l%200.5%2C-1%20h%201%20l%200.5%2C1%20h%202.5'%7D%5D%7D%2C%0A%20%20%7Bname%3A%20'rc'%2C%20%20%20wave%3A%20%5B'pw'%2C%20%7Bd%3A%20'M%200%2C0%20Q%200.4%2C1%202%2C1%20Q%202.4%2C0%204%2C0%20Q%204.4%2C1%206%2C1%20Q%206.4%2C0%208%2C0'%7D%5D%7D%2C%0A%20%20%7Bname%3A%20'ramp'%2C%20wave%3A%20%5B'pw'%2C%20%7Bd%3A%20'M%200%2C0%20L%202%2C1%202%2C0%204%2C1%204%2C0%206%2C1%206%2C0%208%2C1'%7D%5D%7D%2C%0A%20%20%7Bname%3A%20'sine'%2C%20wave%3A%20%5B'pw'%2C%20%7Bd%3A%20'M%200%2C0.5%20q%200.5%2C1%201%2C0%20t%201%2C0%201%2C0%201%2C0%201%2C0%201%2C0%201%2C0%201%2C0'%7D%5D%7D%0A%5D%7D" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="tutPwl"></div></div><figcaption>Fig. 6.1 — Slew-limited transitions, RC exponential charge/discharge, sawtooth ramp, and sine wave.</figcaption></figure></section><section class="ds-section" id="javascript"><header class="ds-section-head"><span class="ds-section-num">7</span><p class="ds-kicker">Advanced · Scripting</p><h2>Programmatic WaveJSON (JavaScript)</h2></header><div class="ds-prose"><p>WaveJSON is evaluated as a JavaScript expression. For repetitive or algorithmic waveforms—such as Gray counters, LFSR sequences, or parameterized bus bursts—return a WaveJSON object from an immediately invoked function expression (IIFE).</p></div><figure class="ds-editor ds-split" data-live="grayCode"><div class="ds-panel ds-editor-src"><div class="ds-cm wd-lazy-cm" data-editor="grayCode" data-eager="0" tabindex="0" role="region" aria-label="WaveJSON source editor: grayCode"><pre class="wd-code-preview"><code>(function (bits, ticks) {
+  const lanes = [];
+  for (let i = 0; i &lt; bits; i++) {
+    let wave = '';
+    for (let j = 0; j &lt; ticks; j++) {
+      wave += ((j &gt;&gt; i) ^ (j &gt;&gt; (i + 1))) &amp; 1;
     }
+    lanes.push({name: 'g' + i, wave});
   }
-  arr.unshift('gray');
-  return {signal: [
-    {name: 'bin', wave: '='.repeat(ticks), data: data}, arr
-  ]};
-})(5, 16)
-</pre>
-
-<script type="WaveDrom">
-(function (bits, ticks) {
-  var i, t, gray, state, data = [], arr = [];
-  for (i = 0; i < bits; i++) {
-    arr.push({name: i + '', wave: ''});
-    state = 1;
-    for (t = 0; t < ticks; t++) {
-      data.push(t + '');
-      gray = (((t >> 1) ^ t) >> i) & 1;
-      arr[i].wave += (gray === state) ? '.' : gray + '';
-      state = gray;
-    }
-  }
-  arr.unshift('gray');
-  return {signal: [
-    {name: 'bin', wave: '='.repeat(ticks), data: data}, arr
-  ]};
-})(5, 16)
-</script>
-
-</div>
-
-<a href="https://github.com/drom/wavedrom"><img style="position: absolute; top: 0; right: 0; border: 0;" src="https://camo.githubusercontent.com/a6677b08c955af8400f44c6298f40e7d19cc5b2d/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f6769746875622f726962626f6e732f666f726b6d655f72696768745f677261795f3664366436642e706e67" alt="Fork me on GitHub" data-canonical-src="https://s3.amazonaws.com/github/ribbons/forkme_right_gray_6d6d6d.png"></a>
-
-<script>(function(){ window.addEventListener("load", WaveDrom.ProcessAll, false); })();</script>
-<script>SyntaxHighlighter.all()</script>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-21660728-3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-21660728-3');
-</script>
-
+  return {signal: lanes};
+})(4, 16)</code></pre></div><div class="wd-ed-foot"><span class="ds-readout wd-status" data-readout="grayCode"><span class="ds-readout-v">ok</span></span><a class="wd-open-link" href="editor.html?(function%20(bits%2C%20ticks)%20%7B%0A%20%20const%20lanes%20%3D%20%5B%5D%3B%0A%20%20for%20(let%20i%20%3D%200%3B%20i%20%3C%20bits%3B%20i%2B%2B)%20%7B%0A%20%20%20%20let%20wave%20%3D%20''%3B%0A%20%20%20%20for%20(let%20j%20%3D%200%3B%20j%20%3C%20ticks%3B%20j%2B%2B)%20%7B%0A%20%20%20%20%20%20wave%20%2B%3D%20((j%20%3E%3E%20i)%20%5E%20(j%20%3E%3E%20(i%20%2B%201)))%20%26%201%3B%0A%20%20%20%20%7D%0A%20%20%20%20lanes.push(%7Bname%3A%20'g'%20%2B%20i%2C%20wave%7D)%3B%0A%20%20%7D%0A%20%20return%20%7Bsignal%3A%20lanes%7D%3B%0A%7D)(4%2C%2016)" title="Open this snippet in the full WaveDrom Editor">Open in Editor →</a></div></div><div class="ds-panel ds-editor-out ds-diagram-wave"><div class="ds-diagram-body" data-diagram="grayCode"></div></div><figcaption>Fig. 7.1 — 4-bit, 16-cycle Gray code generator written as a JavaScript IIFE.</figcaption></figure></section></main><footer class="ds-footer"><div class="ds-footer-cols"><div><h4>Specification</h4><ul><li><a href="editor.html">Online Editor</a></li><li><a href="tutorial.html">Timing Diagrams Tutorial</a></li><li><a href="tutorial-reg.html">Register & Bitfield Tutorial</a></li><li><a href="tutorial2.html">Logic Schematics Tutorial</a></li><li><a href="ecosystem.html">Ecosystem Directory</a></li><li><a href="schema/wavedrom.json">WaveJSON Schema (JSON)</a></li></ul></div><div><h4>Live Design Views</h4><ul><li><a href="https://wavedrom.live" target="_blank" rel="noopener">wavedrom.live (VCD viewer) →</a></li><li><a href="https://wavedrom.live/docs/#what-is-waveql" target="_blank" rel="noopener">WaveQL Query Language →</a></li><li><a href="https://marketplace.visualstudio.com/items?itemName=drom.vcdrom" target="_blank" rel="noopener">VCDrom (VSCode Marketplace) →</a></li><li><a href="https://open-vsx.org/extension/drom/vcdrom" target="_blank" rel="noopener">VCDrom (Open VSX) →</a></li><li><a href="https://marketplace.visualstudio.com/items?itemName=drom.rtlviz" target="_blank" rel="noopener">RTL Viz (VSCode Marketplace) →</a></li><li><a href="https://open-vsx.org/extension/drom/rtlviz" target="_blank" rel="noopener">RTL Viz (Open VSX) →</a></li><li><a href="https://github.com/wavedrom/vcd-samples" target="_blank" rel="noopener">Public VCD Samples →</a></li></ul></div><div><h4>Project & Community</h4><ul><li><a href="https://github.com/wavedrom/wavedrom" target="_blank" rel="noopener">Source on GitHub →</a></li><li><a href="https://github.com/wavedrom/wavedrom.github.io/releases" target="_blank" rel="noopener">Desktop Releases (NW.js) →</a></li><li><a href="images/SNUG2016_WaveDrom.pdf">SNUG 2016 Paper (PDF)</a></li><li><a href="https://groups.google.com/group/wavedrom" target="_blank" rel="noopener">User Group →</a></li><li><a href="privacy/index.html">Privacy Policy</a></li></ul></div></div><div class="ds-footer-meta"><span>WaveDrom · MIT License · Digital Timing Diagrams & Hardware Documentation</span><span class="ds-num">v3.9.0</span></div></footer><aside class="wd-consent" id="wd-consent" role="region" aria-label="Analytics consent" hidden="hidden"><p class="wd-consent-text">Optional analytics (GA4) help measure documentation usage. No diagram data leaves your browser. <a class="ds-link" href="privacy/index.html">Privacy policy</a></p><div class="wd-consent-actions"><button type="button" class="ds-btn ds-btn-primary" data-consent="accept">Accept</button><button type="button" class="ds-btn ds-btn-ghost" data-consent="decline">Decline</button></div></aside></div>
 </body>
 </html>

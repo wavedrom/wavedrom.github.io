@@ -1,20 +1,23 @@
 {
   "name": "WaveDrom Editor",
-  "short_name": "WaveDromEditor",
-  "description": "WaveDrom Editor -- PWA",
+  "short_name": "WaveDrom",
+  "description": "Real-time WaveJSON editor for digital timing diagrams, register maps, and logic schematics.",
   "start_url": "./editor.html",
   "display": "standalone",
-  "theme_color": "#eee",
-  "background_color": "#333",
-  "icons": [{
-    "src": "./images/logo-512-maskable.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "maskable any"
-  }, {
-    "src": "./images/logo-128-maskable.png",
-    "sizes": "128x128",
-    "type": "image/png",
-    "purpose": "maskable any"
-  }]
+  "theme_color": "#f7f5ef",
+  "background_color": "#1e1e1e",
+  "icons": [
+    {
+      "src": "./images/logo-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "./images/logo-128-maskable.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ]
 }

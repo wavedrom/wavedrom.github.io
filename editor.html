@@ -1,79 +1,28 @@
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>WaveDrom Editor</title>
-        <link rel="shortcut icon" href="images/favicon.ico"/>
-        <link href="https://fonts.googleapis.com/css?family=Ubuntu+Mono&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="css/codemirror.css">
-        <link rel="stylesheet" href="css/dialog.css">
-        <link rel="stylesheet" href="css/main.css">
-        <link rel="manifest" href="./manifest.json">
-        <!-- Expires: 2020-09-29 -->
-        <meta http-equiv="origin-trial" content="Am6ESaxxizmFrymZ2dfVBjueIKm0EM8AXy67E5TvX0TdHsAfjD6dVS58HwNdotsiKuI6Z0xzpEd02QFBbLO5HgYAAABqeyJvcmlnaW4iOiJodHRwczovL3dhdmVkcm9tLmNvbTo0NDMiLCJmZWF0dXJlIjoiTmF0aXZlRmlsZVN5c3RlbTIiLCJleHBpcnkiOjE2MDE0MjM5OTksImlzU3ViZG9tYWluIjp0cnVlfQ==">
-
-        <script src="scripts/codemirror-compressed.js"></script>
-        <script src="scripts/lodash.min.js"></script>
-        <script src="skins/default.js"></script>
-        <script src="skins/dark.js"></script>
-        <script src="skins/narrow.js"></script>
-        <script src="skins/lowkey.js"></script>
-        <script src="wavedrom.min.js"></script>
-        <script src="editor.js"></script>
-    </head>
-
-    <body onload="WaveDrom.editorInit()" onclick="WaveDrom.menuOpen(event)">
-        <div id="content">
-            <div class="toolbar">
-                <img class="button" alt="Memu" id="Menu" title="Menu" src="images/ic_menu.png"/>
-            </div>
-            <div style="display:none;" class="menu" id="menux">
-                <div id="version" align="right">v?.?.?</div>
-                <ul>
-                    <!--li>New</li>
-                    <li>Open...</li>
-                    <li>Save</li-->
-                    <li onclick="WaveDrom.loadJSON(event)"> <img class="button" src="images/ic_upload_json.png"/> Load... </li>
-                    <li onclick="WaveDrom.saveJSON(event)"> <img class="button" src="images/ic_download_json.png"/> Save As... </li>
-                    <li onclick="WaveDrom.saveSVG(event)"> <img class="button" src="images/ic_download_svg.png"/> Export SVG... </li>
-                    <li onclick="WaveDrom.savePNG(event)"> <img class="button" src="images/ic_download_png.png"/> Export PNG... </li>
-                </ul>
-                <ul>
-                    <li onclick="WaveDrom.editorState({rot:1})"> <img class="button" src="images/ic_rot.png" /> Rotate Layout </li>
-                    <li onclick="WaveDrom.editorState({per:1})"> <img class="button" src="images/ic_persent.png" /> Proportions </li>
-                    <li onclick="WaveDrom.setFullURL()"> <img class="button" src="images/ic_url.png"/> Expand URL </li>
-                    <li onclick="WaveDrom.gotoWaveDromGuide()" id="WaveDromGuide"> <img class="button" src="images/ic_guide.png"/> WaveDrom Guide </li>
-                    <li onclick="WaveDrom.gotoWaveDromHome()"  id="WaveDromHome"> <img class="button" src="images/ic_logo.png"/> on GitHub </li>
-                    <li style="display:none;">Exit</li>
-                </ul>
-            </div>
-            <input style="display:none;" id="fileDialogLoad" type="file" />
-            <input style="display:none;" id="fileDialogSave" type="file" nwsaveas="wavedrom.json" />
-            <input style="display:none;" id="fileDialogSVG" type="file" nwsaveas="wavedrom.svg" />
-            <input style="display:none;" id="fileDialogPNG" type="file" nwsaveas="wavedrom.png" />
-            <div id="SVG"><div id="SVGScroll"><div id="WaveDrom_Display_0"></div></div></div>
-            <div id="TXT"><textarea id="InputJSON_0"></textarea></div>
-        </div>
-        <script src="init.js"></script>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-21660728-3"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'UA-21660728-3');
-        </script>
-        <script>
-            // define a handler to catch keyboard shortcuts
-            document.onkeyup = function(e) {
-                // key code 83 = 's'
-                if (e.ctrlKey && e.which == 83) {
-                    WaveDrom.saveJSON();
-                }
-                // key code 79 = 'o'
-                else if (e.ctrlKey && e.which == 79) {
-                    WaveDrom.loadJSON();
-                }
-            };
-        </script>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveDrom Editor</title>
+<meta name="description" content="Real-time WaveJSON editor for digital timing diagrams, register maps, and logic schematics.">
+<link rel="shortcut icon" href="images/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="manifest" href="./manifest.json">
+<script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get("theme");try{t=t||localStorage.getItem("wavedrom-ds-theme")}catch(e){}if(t==="light"||t==="dark")d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="assets/css/zelenograd-fonts.css">
+<link rel="stylesheet" href="assets/css/zelenograd.css">
+<link rel="stylesheet" href="assets/css/codemirror.css">
+<link rel="stylesheet" href="assets/css/zelenograd.style.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="skins/default.js"></script>
+<script src="skins/dark.js"></script>
+<script src="skins/narrow.js"></script>
+<script src="skins/lowkey.js"></script>
+<script src="wavedrom.min.js"></script>
+<script defer src="assets/js/editor.js"></script>
+</head>
+<body class="wd-editor-body">
+<div id="content" class="wd-ed-workspace" data-rot="0"><div id="TXT" class="wd-ed-txt ds-cm"><textarea id="InputJSON_0" aria-label="WaveJSON editor source"></textarea></div><div id="wd-divider" class="wd-ed-divider" role="separator" aria-orientation="horizontal" aria-label="Resize editor and preview" tabindex="0"><button type="button" class="wd-ed-rot-grip" data-ed="rotate" title="Rotate split layout" aria-label="Rotate split layout"><img class="wd-ed-yinyang" src="images/wave-yinyang.svg" width="24" height="24" alt="" aria-hidden="true"/></button></div><div id="SVG" class="wd-ed-svg"><div id="SVGScroll"><div id="WaveDrom_Display_0"></div></div></div><button type="button" id="Menu" class="wd-ed-menu-btn" title="Menu" aria-label="Open editor menu" aria-expanded="false" aria-controls="menux">≡</button><div id="menux" class="wd-ed-menu" hidden="hidden" role="menu"><div id="version" class="wd-ed-menu-ver">v?.?.?</div><ul class="wd-ed-menu-list"><li><button type="button" role="menuitem" data-ed="load">Load... (Ctrl+O)</button></li><li><button type="button" role="menuitem" data-ed="save-json">Save As... (Ctrl+S)</button></li><li><button type="button" role="menuitem" data-ed="save-svg">Export SVG...</button></li><li><button type="button" role="menuitem" data-ed="save-png">Export PNG...</button></li></ul><ul class="wd-ed-menu-list"><li><button type="button" role="menuitem" data-ed="rotate">Rotate Layout</button></li><li><button type="button" role="menuitem" data-ed="prop">Proportions</button></li><li><button type="button" role="menuitem" data-ed="url">Expand URL</button></li><li><button type="button" role="menuitem" data-action="theme"><span class="ds-theme-label">Theme: auto</span></button></li></ul><ul class="wd-ed-menu-list"><li><a role="menuitem" href="tutorial.html" target="_blank" rel="noopener">WaveDrom Guide →</a></li><li><a role="menuitem" href="index.html">WaveDrom Home</a></li><li><a role="menuitem" href="https://github.com/wavedrom/wavedrom" target="_blank" rel="noopener">on GitHub →</a></li></ul></div><input style="display:none" id="fileDialogLoad" type="file"/><input style="display:none" id="fileDialogSave" type="file" nwsaveas="wavedrom.json"/><input style="display:none" id="fileDialogSVG" type="file" nwsaveas="wavedrom.svg"/><input style="display:none" id="fileDialogPNG" type="file" nwsaveas="wavedrom.png"/></div>
+<aside class="wd-consent" id="wd-consent" role="region" aria-label="Analytics consent" hidden="hidden"><p class="wd-consent-text">Optional analytics (GA4) help measure documentation usage. No diagram data leaves your browser. <a class="ds-link" href="privacy/index.html">Privacy policy</a></p><div class="wd-consent-actions"><button type="button" class="ds-btn ds-btn-primary" data-consent="accept">Accept</button><button type="button" class="ds-btn ds-btn-ghost" data-consent="decline">Decline</button></div></aside>
+</body>
 </html>
