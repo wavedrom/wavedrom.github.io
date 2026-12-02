@@ -1,7 +1,7 @@
 {
   "name": "wavedrom-editor",
   "description": "WaveDrom website, documentation, and real-time editor",
-  "version": "3.9.0",
+  "version": "3.10.0",
   "main": "lib/index.js",
   "engines": {
     "node": ">=22"
@@ -46,6 +46,6 @@
     "mocha": "^12.0.3",
     "onml": "^2.3.0",
     "style-mod": "^4.1.4",
-    "wavedrom": "^3.9.0"
+    "wavedrom": "^3.10.0"
   }
 }
