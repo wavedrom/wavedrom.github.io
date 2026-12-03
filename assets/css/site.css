@@ -89,6 +89,7 @@ body.wd-editor-body {padding: 0; margin: 0; width: 100vw; height: 100vh; overflo
 .wd-ed-menu-btn:hover {border-color: var(--color-accent-text); color: var(--color-accent-text);}
 .wd-ed-menu {position: fixed; right: 16px; bottom: 56px; z-index: 95; min-width: 200px; border: 1px solid var(--color-border-strong); background-color: var(--color-surface-1); color: var(--color-text-primary);}
 .wd-ed-menu[hidden] {display: none;}
+.wd-ed-error {margin: 0; padding: 8px 12px; font-family: var(--font-family-mono); font-size: 13px; color: var(--color-status-error); white-space: pre-wrap;}
 .wd-ed-menu-ver {padding: 6px 12px; text-align: right; font-family: var(--font-family-mono); font-size: 11px; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border-subtle);}
 .wd-ed-menu-list {list-style: none; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--color-border-subtle);}
 .wd-ed-menu-list:last-child {border-bottom: 0;}

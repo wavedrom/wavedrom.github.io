@@ -2,7 +2,7 @@
 
 // WaveDrom PWA Service Worker — versioned cache for clean upgrades.
 
-const CACHE_NAME = 'wavedrom-v3.10.0-2';
+const CACHE_NAME = 'wavedrom-v3.11.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,7 @@ const CORE_ASSETS = [
   './assets/css/codemirror.css',
   './assets/css/site.css',
   './assets/js/editor.js',
+  './assets/js/wd-worker.js',
   './assets/js/site.js'
 ];
 

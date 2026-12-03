@@ -108,6 +108,12 @@ const bundleJs = async () => {
       ...common,
       entryPoints: [path.join(root, 'lib', 'runtime', 'editor.js')],
       outfile: path.join(jsDir, 'editor.js')
+    }),
+    // Sandbox worker (docs/sandbox.md): WaveJSON eval + render, loaded as text into a blob: Worker
+    esbuild.build({
+      ...common,
+      entryPoints: [path.join(root, 'lib', 'runtime', 'wd-worker.js')],
+      outfile: path.join(jsDir, 'wd-worker.js')
     })
   ]);
 };

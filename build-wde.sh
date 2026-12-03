@@ -34,4 +34,4 @@ fi
 
 curl https://raw.githubusercontent.com/drom/simple-nwjs-app/master/build.sh -o build.sh
 
-bash build.sh --name wavedrom-editor --nwversion v0.115.0 --version v3.10.0
+bash build.sh --name wavedrom-editor --nwversion v0.121.0 --version v3.11.0

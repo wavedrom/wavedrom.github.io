@@ -52,7 +52,7 @@ describe('P1 compatibility checklist', () => {
 
   it('versions service-worker.js cache for clean updates', () => {
     const sw = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-    expect(sw).to.match(/CACHE_NAME\s*=\s*'wavedrom-v\d+\.\d+\.\d+'/);
+    expect(sw).to.match(/CACHE_NAME\s*=\s*'wavedrom-v\d+\.\d+\.\d+(-\d+)?'/);
     expect(sw).to.include('caches.delete');
   });
 

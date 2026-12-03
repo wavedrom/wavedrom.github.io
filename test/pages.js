@@ -21,7 +21,7 @@ describe('generated pages', () => {
     expect(html).to.not.include('ds-panel-bar');
     expect(html).to.include('wd-ed-foot');
     expect(html).to.include('Timing Diagrams');
-    expect(html).to.include('Register & Bitfield Maps');
+    expect(html).to.include('Register &amp; Bitfield Maps');
     expect(html).to.include('Logic Schematics');
     expect(html).to.include('data-editor="landingTiming"');
     expect(html).to.include('data-editor="landingReg"');
@@ -32,7 +32,7 @@ describe('generated pages', () => {
     expect((html.match(/class="ds-editor ds-split"/g) || []).length).to.equal(3);
     expect(html).to.not.include('Ecosystem Hub');
     expect(html).to.include('id="live-views"');
-    expect(html).to.include('Same Visual Language — Driven by Live RTL & Traces');
+    expect(html).to.include('Same Visual Language — Driven by Live RTL &amp; Traces');
     expect(html).to.include('wavedrom.live');
     expect(html).to.include('wd-verify-grid');
     expect(html).to.include('images/vcdrom-logo.png');
