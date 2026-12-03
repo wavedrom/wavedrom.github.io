@@ -59,7 +59,7 @@ Pass `--stage-only` to `./build-wde.sh` to populate `src/` without downloading N
 The NW.js and app versions are configured at the bottom of `build-wde.sh`:
 
 ```sh
-bash build.sh --name wavedrom-editor --nwversion v0.115.0 --version v3.8.0
+bash build.sh --name wavedrom-editor --nwversion v0.121.0 --version v3.11.0
 ```
 
 ## Releasing the Desktop Application (CLI)
@@ -72,15 +72,15 @@ bash build.sh --name wavedrom-editor --nwversion v0.115.0 --version v3.8.0
    ```
 3. Tag and push the release:
    ```sh
-   git tag v3.8.0
-   git push origin v3.8.0
+   git tag v3.11.0
+   git push origin v3.11.0
    ```
 4. Publish artifacts to [GitHub Releases](https://github.com/wavedrom/wavedrom.github.io/releases) via [`gh`](https://cli.github.com/):
    ```sh
-   gh release create v3.8.0 \
-     build/wavedrom-editor-v3.8.0-*.tar.gz \
-     build/wavedrom-editor-v3.8.0-*.zip \
-     --title "v3.8.0" \
+   gh release create v3.11.0 \
+     build/wavedrom-editor-v3.11.0-*.tar.gz \
+     build/wavedrom-editor-v3.11.0-*.zip \
+     --title "v3.11.0" \
      --notes-file TMP_RELEASE_NOTES.md
    ```
 
