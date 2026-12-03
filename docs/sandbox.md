@@ -339,5 +339,5 @@ NW.js 0.121.0 linux-x64 (Xvfb):
   `nwdisable`/`nwfaketop`; both attributes are kept as defense in depth.
 
 Pending manual: Safari / iOS Safari (WebKit could not be launched headless
-here), NW.js on win-x64 / osx-arm64, NW.js load/save dialogs and PNG/SVG export.
+here), NW.js on win-x64 / osx-arm64 / linux-arm64, NW.js load/save dialogs and PNG/SVG export.
 

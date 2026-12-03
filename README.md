@@ -49,6 +49,7 @@ npm run build:wde    # runs ./build-wde.sh
 This runs `npm run build`, stages assets into `src/`, downloads the matching NW.js runtimes, and writes distributable archives under `build/`:
 
 - `wavedrom-editor-v<version>-linux-x64.tar.gz`
+- `wavedrom-editor-v<version>-linux-arm64.tar.gz`
 - `wavedrom-editor-v<version>-win-x64.zip`
 - `wavedrom-editor-v<version>-osx-x64.zip`
 - `wavedrom-editor-v<version>-osx-arm64.zip`
